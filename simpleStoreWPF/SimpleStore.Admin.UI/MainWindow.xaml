@@ -10,8 +10,10 @@
             <!-- 0: Заголовок -->
             <RowDefinition Height="Auto"/>
             <!-- 1: Панель кнопок -->
+            <RowDefinition Height="Auto"/>
+            <!-- 2: Пошук -->
             <RowDefinition Height="*"/>
-            <!-- 2: Таблиця DataGrid -->
+            <!-- 3: Таблиця DataGrid -->
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
@@ -24,9 +26,28 @@
             <Button Content="Видалити" Command="{Binding DeleteProductCommand}" Width="100" Padding="8,4"/>
         </StackPanel>
 
+        <!-- Пошук за назвою або артикулом -->
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Text="Пошук:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <!-- UpdateSourceTrigger=PropertyChanged: SearchText оновлюється після КОЖНОЇ літери,
+                 а не тільки коли поле втратить фокус -->
+            <TextBox Grid.Column="1"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     ToolTip="Назва або артикул"
+                     Padding="5"/>
+            <Button Grid.Column="2" Content="Очистити" Command="{Binding ClearSearchCommand}"
+                    Margin="8,0,0,0" Padding="8,4"/>
+        </Grid>
+
         <!-- Таблиця товарів -->
-        <DataGrid Grid.Row="2" 
-                  ItemsSource="{Binding Products}" 
+        <DataGrid Grid.Row="3"
+                  ItemsSource="{Binding ProductsView}"
                   SelectedItem="{Binding SelectedProduct}"
                   AutoGenerateColumns="False" 
                   IsReadOnly="True"
