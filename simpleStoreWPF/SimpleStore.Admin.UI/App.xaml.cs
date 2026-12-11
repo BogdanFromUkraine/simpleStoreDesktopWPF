@@ -22,6 +22,10 @@ public partial class App : Application
                 services.AddSingleton<MainViewModel>();
 
                 services.AddSingleton<IProductRepository, InMemoryProductRepository>();
+
+                services.AddTransient<ProductEditViewModel>();
+                services.AddTransient<ProductEditWindow>();
+                services.AddSingleton<Func<ProductEditWindow>>(provider => () => provider.GetRequiredService<ProductEditWindow>());
             })
             .Build();
     }
